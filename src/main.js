@@ -6,11 +6,11 @@ import * as X from './things.js'
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],root=document.documentElement
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,seg=(x,a,b)=>clamp((x-a)/(b-a)),ease=t=>t*t*(3-2*t),out=t=>1-(1-t)**3,rad=Math.PI/180
 const bounce=t=>{const n=7.5625,d=2.75;return t<1/d?n*t*t:t<2/d?n*(t-=1.5/d)*t+.75:t<2.5/d?n*(t-=2.25/d)*t+.9375:n*(t-=2.625/d)*t+.984375}
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]still/.test(location.search)
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]3d/.test(location.search),still=calm||/[?&]still/.test(location.search)
 const secs=$$('main section'),WORLD=secs.map(e=>{const c=e.style;return{bg:new T.Color(c.getPropertyValue('--bg')),ink:c.getPropertyValue('--ink'),big:c.getPropertyValue('--big')}})
 let gl;if(!still)try{gl=new T.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(gl){root.classList.add('live');Promise.race([Promise.all([document.fonts.load('40px Bagel'),document.fonts.load('700 17px Gabarito')]),new Promise(r=>setTimeout(r,1500))]).then(start)}
-else [0,2,3,4,5,6,7,8,9,11].forEach(i=>{const m=new Image();m.src=`still/${i}.webp`;m.alt='';m.loading='lazy';m.className='pic';m.onerror=()=>m.remove();secs[i].append(m)})
+else{if(still){$$('.fun').forEach(a=>a.hidden=false)}[0,2,3,4,5,6,7,8,9,11].forEach(i=>{const m=new Image();m.src=`still/${i}.webp`;m.alt='';m.className='pic';m.onerror=()=>m.remove();secs[i].append(m)})}
 
 function start(){
 const coarse=matchMedia('(pointer: coarse)').matches,LAST=secs.length-1

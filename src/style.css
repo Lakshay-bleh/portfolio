@@ -14,18 +14,38 @@ header a{padding:11px 0}.me{text-decoration:none}
 header nav{display:flex;gap:clamp(14px,2vw,34px);align-items:center}
 #gl{display:none}
 .big,.job h2{font-family:Bagel,Gabarito,sans-serif;font-weight:400;line-height:.95}
-/* plain version: no canvas, reduced motion, no script */
-section{background:var(--bg);color:var(--ink);padding:88px var(--m) 72px;position:relative;overflow:hidden}
-.big{color:var(--big);font-size:clamp(56px,13vw,220px);text-transform:uppercase;margin-bottom:.25em}
-.job h2{font-size:clamp(38px,5vw,84px);color:var(--big)}
-html:not(.live) .p{position:relative;z-index:1}
-.p>div{max-width:36em}.job li,.say,.bye p,.layers div{margin-top:.7em}.role{font-weight:800;font-size:1.25em;margin-top:.5em}
-dt{font-weight:800;font-size:1.3em}.toys li{margin:1em 0}.toys li>a{font-weight:800;font-size:1.4em;display:block}
-.mail{font:400 clamp(26px,3.6vw,60px)/1.1 Bagel,Gabarito}.links a{margin-right:1em;font-weight:700;display:inline-block;padding:8px 0}
-html:not(.live) :is(.play,#snd,.hint){display:none}html:not(.live) #toy{display:none}
-.pic{position:absolute;right:var(--m);bottom:0;height:min(88%,520px);width:auto;max-width:42%;object-fit:contain;object-position:right bottom;pointer-events:none}
-@media(max-width:800px){.pic{position:static;height:auto;max-width:none;width:min(78%,340px);display:block;margin:24px auto -40px}}
+/* plain version: a one-page CV. No canvas, reduced motion, or no script */
+[hidden]{display:none!important}
+html:not(.live){scroll-behavior:smooth;scroll-padding-top:90px}
+html:not(.live) body{background:#fff3d9;color:#2a1712;font-size:clamp(17px,1.2vw,20px);line-height:1.5}
+html:not(.live) header{position:sticky;background:#fff3d9;color:#2a1712;--hd:#2a1712;padding-block:8px}
+html:not(.live) header .me{visibility:hidden}
+html:not(.live) header .fun{background:#e5172f;color:#fff;text-decoration:none;padding:9px 18px;border-radius:99px}
+html:not(.live) header .fun:hover{background:#8f0a1d}
+html:not(.live) main{max-width:1000px;margin:auto;padding:12px var(--m) 90px}
+html:not(.live) section{display:grid;grid-template-columns:132px minmax(0,1fr);column-gap:clamp(24px,4vw,56px);padding:34px 0;border-top:2px solid #2a171222;align-items:start}
+html:not(.live) .p{grid-column:2;grid-row:1}
+.pic{grid-column:1;grid-row:1;width:132px;height:132px;border-radius:50%;background:var(--bg);object-fit:contain;padding:12px}
+html:not(.live) #top{border:0;padding-top:20px;align-items:center}
+.big,.job h2{font-family:Bagel,Gabarito,sans-serif;font-weight:400;line-height:1}
+.big{font-size:clamp(32px,3.6vw,46px)}.job h2{font-size:clamp(28px,2.8vw,38px)}
+html:not(.live) #top .big{font-size:clamp(46px,8.4vw,104px);color:#e5172f;line-height:.92}
+html:not(.live) #top br{display:none}html:not(.live) .foot{font-size:1.25em;font-weight:600;margin-top:.5em}
+html:not(.live) :is(.say,li,.layers div){margin-top:.55em}
+html:not(.live) .role{font-weight:800;font-size:1.12em;margin-top:.35em}html:not(.live) .when{color:#7a5a4c}
+.sub{font-weight:800;font-size:1.12em;margin-top:.35em}.live .sub{display:none}
+dt{font-weight:800}html:not(.live) .layers div{display:grid;grid-template-columns:7em 1fr}
+html:not(.live) .toys li{margin-top:.9em}.toys li>a{font-weight:800;font-size:1.15em}
+.mail{font:400 clamp(24px,3.2vw,40px)/1.3 Bagel,Gabarito;color:#e5172f}.live .mail{color:inherit}
+.links a{margin-right:1em;font-weight:700;display:inline-block;padding:8px 0}
+html:not(.live) :is(.hint,#snd,#menu,#jump,#toy,.plain){display:none}
+@media(max-width:640px){html:not(.live) section{grid-template-columns:minmax(0,1fr)}html:not(.live) .p{grid-column:1;grid-row:auto}.pic{grid-row:auto;width:92px;height:92px;padding:8px;margin-bottom:14px;order:-1}
+ html:not(.live) .layers div{display:block}html:not(.live) header .me{display:none}html:not(.live) header nav{width:100%;justify-content:space-between}}
+@media print{html:not(.live) header{display:none}html:not(.live) section{break-inside:avoid;padding:16px 0}}
+html:not(.live) .job h2{color:#2a1712!important}
 /* live version */
+.live section{color:var(--ink);position:relative}.live .job h2{color:var(--big);line-height:.95}
+.live .role{font-weight:800}.live .big{color:var(--big)}.live .bye p{margin-top:.7em}.live .mail{line-height:1.1}
 .live body{background:#ff9fcd;font-size:clamp(18px,min(1.48vw,2.9vh),27px);line-height:1.32}
 .live #gl{display:block;position:fixed;inset:0;width:100%;height:100lvh;touch-action:pan-y}
 .live main{position:relative;z-index:2;pointer-events:none}
