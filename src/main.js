@@ -58,7 +58,7 @@ word(0,['LAKSHAY','JAIN'],{place:(t,W)=>{const k=1.1,l=-W*k/2+.35;return t?[[0,6
 word(1,['TELL','THE DUCK'],{b:.4,place:(t,W)=>t?[[0,6.4,-2.6,W*.98,2.1],[0,4.1,-2.6,W*.98,2.1]]:[[-W*.5+.1,4.9,-2.6,W*.5,3,-1],[-W*.5+.1,1.75,-2.6,W*.9,3,-1]]})
 word(1,['THEN I','BUILD IT'],{a:.47,place:(t,W)=>t?[[0,6.4,-2.6,W*.98,2.1],[0,4.1,-2.6,W*.98,2.1]]:[[W*.5-.1,5.05,-2.6,W*.7,2.9,1],[W*.5-.1,2.0,-2.6,W*.75,2.9,1]]})
 ;[[2,'CAPTAIN'],[3,'NIGHT SHIFT'],[4,'SITE VISIT'],[5,'ON CALL'],[6,'MAGICIAN'],[7,'EXTRA EXTRA']].forEach(([s,t])=>word(s,[t],{place:(t,W)=>t?[[0,6.35,-2.6,W*1.02,1.9]]:[[0,5.0,-2.6,W*1.06,3.1]]}))
-word(8,['YES,','FULL STACK'],{b:.24,place:(t,W)=>t?[[0,6.4,-2.6,W*.9,2],[0,4.3,-2.6,W*1.02,2]]:[[-W*.5,5.1,-2.6,W*.4,2.9,-1],[-W*.5,1.95,-2.6,W*1.04,2.9,-1]]})
+word(8,['YES','FULL STACK'],{b:.24,place:(t,W)=>t?[[0,6.4,-2.6,W*.9,2],[0,4.3,-2.6,W*1.02,2]]:[[-W*.5,5.1,-2.6,W*.4,2.9,-1],[-W*.5,1.95,-2.6,W*1.04,2.9,-1]]})
 word(9,['BATH TOYS'],{place:(t,W)=>t?[[0,6.6,-6,W*1.2,1.9]]:[[0,4.7,-7,W*1.12,3.3]]})
 word(10,['YOUR','TURN'],{place:(t,W)=>t?[[0,6.3,-3,W*1.08,2.3],[0,3.8,-3,W*1.08,2.3]]:[[-W*.53,.0,-4,W*.4,4.6,-1],[W*.57,.0,-4,W*.4,4.6,1]],stand:1})
 word(11,['YOUR HAT','HERE'],{place:(t,W)=>t?[[0,6.5,-2.6,W*1.02,1.8],[0,4.5,-2.6,W*.98,1.8]]:[[-W*.53,5.2,-2.6,W*.72,2.9,-1],[-W*.53,2.1,-2.6,W*.7,2.9,-1]]})
@@ -249,7 +249,7 @@ function loop(t){if(!run)return;requestAnimationFrame(loop);const dt=Math.min(.0
   frame(t)}
 document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=0;requestAnimationFrame(loop)}})
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,60)});addEventListener('load',measure)
-$('#gl').addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;location.search='?still'})
+$('#gl').addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;let again=false;try{again=!sessionStorage.gl;sessionStorage.gl=1}catch(e){}again?location.reload():location.search='?still'})
 size();poseAt(0);wear(4);wornAt=-9e3
 if(location.hash){const i=secs.findIndex(q=>'#'+q.id===location.hash);if(i>0){goto(i,.2);s=sAt(scrollY)}}else s=sAt(scrollY)
 frame(performance.now());requestAnimationFrame(loop)
