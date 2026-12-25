@@ -25,40 +25,54 @@ html:not(.live) :is(.play,#snd,.hint){display:none}html:not(.live) #toy{display:
 .pic{position:absolute;right:var(--m);bottom:0;height:min(88%,520px);width:auto;pointer-events:none}
 @media(max-width:800px){.pic{position:static;height:auto;width:min(78%,340px);display:block;margin:24px auto -40px}}
 /* live version */
-.live body{background:#ff9fcd}
+.live body{background:#ff9fcd;font-size:clamp(18px,min(1.4vw,2.45vh),25px);line-height:1.32}
 .live #gl{display:block;position:fixed;inset:0;width:100%;height:100lvh;touch-action:pan-y}
 .live main{position:relative;z-index:2;pointer-events:none}
 .live section{background:none;padding:0;overflow:visible}
-.live .p{position:sticky;top:0;height:100vh;height:100svh;visibility:hidden}
+.live .p{position:fixed;inset:0 0 auto;height:100vh;height:100svh;visibility:hidden}
 .live .on .p{visibility:visible}.live .on :is(a,button){pointer-events:auto}
 .live .big{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
-.live .p>div,.live .toys,.live dl{transition:opacity .22s,translate .45s cubic-bezier(.2,1.5,.4,1)}
-.live section:not(.on) .p>*{opacity:0;translate:0 26px}
-.foot{font-size:clamp(20px,1.75vw,30px);font-weight:700;line-height:1.15}
-.live .foot{position:absolute;inset:auto var(--m) clamp(18px,4vh,44px);max-width:none;display:flex;justify-content:space-between;align-items:end}
-.live .say{position:absolute;left:var(--m);bottom:clamp(22px,6vh,70px);max-width:15em;margin:0;font-weight:700;font-size:clamp(21px,2.1vw,36px);line-height:1.14}
-.live .say.b{max-width:19em}.live .say:not(.now){opacity:0;translate:0 26px}
-.live .job .txt{position:absolute;left:var(--m);bottom:clamp(20px,6.5vh,72px);width:min(41vw,31em)}
-.live .layers{position:absolute;inset:0;max-width:none}
-.live .layers div{position:absolute;margin:0;max-width:17em;opacity:0;transition:opacity .2s;line-height:1.2}.live .layers div.now{opacity:1}
-.live .layers dt{font:400 clamp(24px,2.4vw,42px)/1 Bagel}
-.live .toys{position:absolute;inset:0}
-.live .toys li{position:absolute;left:0;top:0;margin:0;width:11.4em;text-align:center;line-height:1.18;font-size:.94em}
-.live .toys li>a{font:400 1.45em/1.1 Bagel;padding:4px 0}
-.live .play{position:absolute;inset:auto var(--m) clamp(12px,3.4vh,36px);max-width:none;display:flex;gap:.2em 2em;align-items:end;justify-content:space-between;flex-wrap:wrap;font-weight:700}
-.live .play p{font-size:clamp(21px,2vw,34px);line-height:1.1;padding-bottom:9px}
-.hats,.acts{display:flex;flex-wrap:wrap;gap:0 1.15em}.hats [aria-pressed=true]{text-decoration-thickness:.32em}
-.live .bye{position:absolute;left:var(--m);bottom:clamp(16px,5vh,56px)}.live .bye p{margin-top:.3em}.live .bye>p:first-child{font-weight:700;font-size:1.25em}
-.edu{font-size:.88em}
-#squeak{position:fixed;z-index:8;pointer-events:none;font:400 clamp(26px,3vw,48px)/1 Bagel;color:var(--ink);opacity:0}
+.live .p>div{max-width:none}
+.live .foot{position:absolute;inset:auto var(--m) clamp(16px,3.6vh,40px);display:flex;justify-content:space-between;align-items:end;font-size:1.2em;font-weight:700;line-height:1.15}
+.live .say{position:absolute;left:var(--m);bottom:clamp(16px,5vh,56px);width:min(44vw,17em);margin:0;font-weight:700;font-size:1.4em;line-height:1.16;transition:opacity .2s,translate .45s cubic-bezier(.2,1.5,.4,1)}
+.live .say.b{left:auto;right:var(--m);width:min(50vw,19em)}.live .say:not(.now){opacity:0;translate:0 26px}
+.live .job .txt{position:absolute;left:var(--m);bottom:clamp(14px,4.6vh,52px);width:min(43vw,29em)}
+.live .job h2{font-size:clamp(28px,min(4vw,7.6vh),78px)}
+.live .job li{margin-top:.5em}.live .role{font-size:1.2em;margin-top:.3em;line-height:1.2}
+.live .layers{position:absolute;inset:0}
+.live .layers div{position:absolute;margin:0;width:min(27vw,17em);opacity:0;transition:opacity .2s;line-height:1.22}.live .layers div.now{opacity:1}
+.live .layers dt{font:400 1.5em/1 Bagel}
+.live .toys{position:absolute;left:var(--m);bottom:clamp(14px,4.6vh,52px);width:min(41vw,24em)}
+.live .toys li{margin:0}.live .toys .n{display:inline-block;font:400 1.45em/1.18 Bagel;text-decoration:none;padding:.08em 0;transition:font-size .3s cubic-bezier(.2,1.5,.4,1)}
+.live .toys .n:hover{text-decoration:underline}
+.live .toys p{display:none;line-height:1.28;padding-bottom:.3em}.live .toys p a{font-weight:700;display:inline-block}
+.live .toys .now .n{font-size:2.1em;color:#fff}.live .toys .now p{display:block}
+.live .play{position:absolute;inset:auto var(--m) clamp(8px,2.4vh,28px);display:flex;gap:0 2em;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700}
+.live .play p{font-size:1.25em;line-height:1.1}
+.hats,.acts{display:flex;flex-wrap:wrap;gap:0 1.1em}.hats [aria-pressed=true]{text-decoration-thickness:.32em}
+.live .bye{position:absolute;left:var(--m);bottom:clamp(14px,4.4vh,48px);width:min(56vw,34em)}.live .bye p{margin-top:.25em}.live .bye>p:first-child{font-weight:700;font-size:1.25em}
+.live .mail{font-size:min(3.4vw,2.6em)}
+/* jump list: ticks on a wide screen, a menu on a small one */
+#jump,#menu{display:none}.live #menu{display:none}
+.live #jump{display:block;position:fixed;z-index:8;right:0;top:50%;translate:0 -50%;color:var(--hd);font-size:16px;font-weight:700;line-height:1}
+#jump ol{list-style:none}#jump a{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:clamp(22px,3.6vh,30px);padding-right:8px;text-decoration:none}
+#jump a::after{content:'';width:12px;height:4px;border-radius:2px;background:currentColor;opacity:.55;transition:width .25s}#jump [aria-current]::after{width:26px;opacity:1}
+#jump span{opacity:0;padding:3px 0}#jump:is(:hover,:focus-within) span{opacity:1}
+#jump:is(:hover,:focus-within) ol{background:var(--jb,#fff);color:#2a1712;padding:8px 0 8px 14px;border-radius:14px 0 0 14px}
+#squeak{position:fixed;z-index:8;pointer-events:none;font:400 clamp(26px,3vw,48px)/1 Bagel;opacity:0}
 #squeak.go{animation:sq .7s cubic-bezier(.2,1.6,.4,1)}@keyframes sq{0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(-14deg)}40%,70%{opacity:1;transform:translate(-50%,-120%) scale(1.1) rotate(5deg)}100%{opacity:0;transform:translate(-50%,-150%) scale(1) rotate(8deg)}}
+@media(max-width:900px),(max-height:480px){
+ .live #menu{display:block}.live #jump{display:none;top:48px;right:var(--m);translate:none;font-size:18px}.live #jump.open{display:block}
+ #jump ol{background:#fff;color:#2a1712;padding:10px 18px;border-radius:14px;max-height:calc(100vh - 70px);overflow:auto}#jump a{height:40px;justify-content:flex-start;padding:0}#jump a::after{display:none}#jump span{opacity:1}#jump [aria-current] span{text-decoration:underline;text-decoration-thickness:3px}
+}
 @media(max-aspect-ratio:85/100){
- .live .job .txt{right:var(--m);width:auto;bottom:clamp(14px,3svh,34px)}.live .job li{margin-top:.4em;line-height:1.25}.role{font-size:1.1em;margin-top:.2em}
- .live .say,.live .say.b{right:var(--m);max-width:none}
- .live .toys{inset:auto var(--m) clamp(10px,2.4svh,26px);}.live .toys li{position:static;width:auto;text-align:left;margin:0 0 .42em;font-size:.95em}.live .toys li>a{font-size:1.3em;padding:2px 0}
- .live .play{display:block}.live .hats{gap:0 1em}.live .acts{gap:0 1.4em}
- .live .layers div{max-width:none;font-size:.86em}.live .layers dt{font-size:22px}
- header{font-size:16px}header nav{gap:14px}
+ .live body{font-size:17px;line-height:1.28}
+ .live .job .txt,.live .toys,.live .bye,.live .say,.live .say.b{left:var(--m);right:var(--m);width:auto}
+ .live .job li{margin-top:.4em}.live .say{font-size:1.25em}
+ .live .toys .n{font-size:1.3em}.live .toys .now .n{font-size:1.7em}
+ .live .play{display:block}.live .hats{gap:0 1em}.live .acts{gap:0 1.4em}.live .mail{font-size:min(7vw,2.2em)}
+ .live .layers dt{font-size:1.35em}
+ header{font-size:15px}header nav{gap:13px}
 }
 @media(max-width:480px){.me{font-size:0}.me::after{content:'LJ';font-size:16px}}
-@media(max-height:480px) and (orientation:landscape){body{font-size:14px}.live .job h2{font-size:30px}.live .job .txt{width:46vw;bottom:10px}.live .job li{margin-top:.3em;line-height:1.2}.live .layers dt{font-size:18px}.live .layers div{font-size:12px}.mail{font-size:24px}header a,header button{padding:4px 0;min-height:36px}.live .toys li{font-size:12px}}
+@media(max-height:480px) and (orientation:landscape){.live body{font-size:16px;line-height:1.2}.live .role{font-size:1.05em;margin-top:0}.live .role,.live .when{display:inline-block;margin-right:.7em}.live .job li{margin-top:.25em}.live .job .txt{width:47vw}header{padding-top:0;padding-bottom:0}.live .toys .n{font-size:1.15em}.live .toys .now .n{font-size:1.4em}.live .layers dt{font-size:1.15em}.live .play .hats{gap:0 .8em}.live .say{font-size:1.15em}}

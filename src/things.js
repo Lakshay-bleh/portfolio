@@ -23,7 +23,7 @@ export function captain(){
   for(let i=0;i<n;i++)for(let j=0;j<6;j++){const a=i*7+j;idx.push(a,a+7,a+1,a+1,a+7,a+8)}
   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(pos,3));pg.setIndex(idx);pg.computeVertexNormals();g.add(m(pg,mat('#0c0d14',.12,{side:T.DoubleSide})))
   const b=G(m(ring(.085,.03,20),gold(),0,.24),m(cyl(.03,.03,.4,10),gold(),0,.0),m(cyl(.026,.026,.26,10),gold(),0,.1,0,0,0,Math.PI/2),m(ring(.19,.034,24,Math.PI),gold(),0,.0,0,0,0,Math.PI));b.position.set(0,.6,1.22);b.rotation.x=.32;b.scale.setScalar(1.15);g.add(b)
-  const w=G(g);g.position.set(0,.5,-.02);g.rotation.x=-.1;return w
+  const w=G(g);g.position.set(0,.66,-.05);g.rotation.x=-.13;return w
 }
 export function nightcap(){
   const tx=canvas(16,256,(c,w,h)=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#fff6e4':'#ff4f6d';c.fillRect(0,i*h/8,w,h/8+1)}})
@@ -42,7 +42,7 @@ export function hardhat(){
   const br=m(lathe([[1.1,.05],[1.42,.0],[1.45,-.035],[1.42,-.07],[1.1,-.03]]),o);br.scale.z=1.16;br.position.z=.1;g.add(br)
   ;[-.32,0,.32].forEach((x,i)=>{const k=i===1?1.24:1.17,p=[];for(let j=0;j<=20;j++){const a=.25+j/20*(Math.PI-.5);p.push(V(x,Math.sin(a)*k*(1-Math.abs(x)*.12),Math.cos(a)*k*.97))}g.add(m(tube(p,i===1?.1:.075,40),o))})
   g.add(m(lathe([[1.185,.06],[1.2,.09],[1.19,.2],[1.17,.22]]),mat('#ff6a13',.4)))
-  const w=G(g);g.position.set(0,.42,-.02);g.rotation.x=-.1;return w
+  const w=G(g);g.position.set(0,.58,-.06);g.rotation.x=-.16;return w
 }
 export function headset(){
   const k=mat('#1b1c20',.35),r=mat('#ff3d2e',.35),g=new T.Group()

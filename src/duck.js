@@ -2,7 +2,7 @@ import * as T from 'three'
 import {duck,beak,mesh,smax} from './sdf.js'
 export const PIV=new T.Vector3(0,2.15,.35)
 export const LAYERS=[['#ff7a1f',0,.55],['#19a974',.55,1.1],['#2f6bff',1.1,1.65],['#ff5fa8',1.65,2.25],['#e5172f',2.25,5]]
-const YEL='#ffc60a'
+const YEL='#ffcb00'
 export function makeDuck(rich){
   const U={uR:{value:new T.Matrix3()},uP:{value:PIV}}
   const M=(o)=>rich?new T.MeshPhysicalMaterial({roughness:.34,clearcoat:.75,clearcoatRoughness:.16,...o}):new T.MeshStandardMaterial({roughness:.27,...o})
@@ -28,10 +28,10 @@ export function makeDuck(rich){
   // the same duck, cut like a gobstopper
   const slices=new T.Group();slices.visible=false;g.add(slices)
   let cut=null
-  const slice=()=>{if(cut)return cut
-    cut=LAYERS.map(([col,a,b],i)=>{
+  const slice=one=>{cut??=[];if(cut.length===5)return one?false:cut
+    do{const i=cut.length,[col,a,b]=LAYERS[i];cut.push((()=>{
       const top=i===4,bot=i===0,f=(x,y,z)=>{let d=duck(x,y,z);if(!top)d=smax(d,y-b+.008,.05);if(!bot)d=smax(d,a+.008-y,.05);return d}
-      const c=rich?.085:.11,G=mesh(f,[-1.95,Math.max(-.15,a-.12),-2.7],[1.95,Math.min(4.3,b+.12),2],c,(x,y,z,ny)=>[duck(x,y,z),Math.abs(ny)>.75&&((!top&&y>b-.06)||(!bot&&y<a+.06))?1:0])
+      const c=rich?.06:.085,G=mesh(f,[-1.95,Math.max(-.15,a-.12),-2.7],[1.95,Math.min(4.3,b+.12),2],c,(x,y,z,ny)=>[duck(x,y,z),Math.abs(ny)>.75&&((!top&&y>b-.06)||(!bot&&y<a+.06))?1:0])
       const m=M({color:'#fff'}),uc={value:new T.Color(col)},uy={value:new T.Color(YEL)}
       m.onBeforeCompile=s=>{s.uniforms.uC=uc;s.uniforms.uY=uy
         s.vertexShader='attribute vec2 cap;varying vec2 vC;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC=cap;')
@@ -41,8 +41,8 @@ export function makeDuck(rich){
           c=mix(c,vec3(1.),smoothstep(.52-w,.52+w,d));c=mix(c,uC,smoothstep(.6-w,.6+w,d));
           c=mix(c,uY,smoothstep(.88-w,.88+w,d));
           diffuseColor.rgb=mix(uY,c,smoothstep(.45,.55,vC.y));}`)}
-      const o=new T.Mesh(G,m);o.castShadow=o.receiveShadow=true;const r=new T.Group();r.mid=(a+Math.min(b,3.2))/2;o.position.y=-r.mid;r.position.y=r.mid;r.add(o);slices.add(r);r.anchor=new T.Vector3(1.3,0,.2);return r})
-    return cut}
+      const o=new T.Mesh(G,m);o.castShadow=o.receiveShadow=true;const r=new T.Group();r.mid=(a+Math.min(b,3.2))/2;o.position.y=-r.mid;r.position.y=r.mid;r.add(o);slices.add(r);r.anchor=new T.Vector3(1.3,0,.2);return r})())}while(!one&&cut.length<5)
+    return one||cut}
   const e=new T.Euler(),m4=new T.Matrix4()
   return {g,body,head,inn,eyes,hatSpot,slices,slice,sq,
     look(yaw,pitch,tilt){e.set(pitch,yaw,tilt,'YXZ');head.rotation.copy(e);m4.makeRotationFromEuler(e);U.uR.value.setFromMatrix4(m4)},

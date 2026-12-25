@@ -18,18 +18,20 @@
     <a href="#work" class="skip">Skip to work</a>
     <a href="Lakshay_Jain_Resume.pdf" class="cv">Résumé</a>
     <button id="snd" type="button" aria-pressed="false">Sound: off</button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="jump">Jump to</button>
   </nav>
 </header>
+<nav id="jump" aria-label="Sections"><ol><li><a href="#top"><span>Hello</span></a></li><li><a href="#what"><span>What I do</span></a></li><li><a href="#work"><span>Escanor</span></a></li><li><a href="#neuronerp"><span>NeuronERP</span></a></li><li><a href="#alazia"><span>Alazia</span></a></li><li><a href="#clickites"><span>Clickites</span></a></li><li><a href="#spectriv"><span>Spectriv</span></a></li><li><a href="#harkeswanen"><span>Harkeswanen</span></a></li><li><a href="#stack"><span>Stack</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#toy"><span>Play</span></a></li><li><a href="#contact"><span>Contact</span></a></li></ol></nav>
 <canvas id="gl" aria-hidden="true"></canvas>
 <main>
-<section id="top" data-h="1.7" style="--bg:#ff9fcd;--ink:#8f0a1d;--big:#e5172f">
+<section id="top" data-h=".9" style="--bg:#ff9fcd;--ink:#8f0a1d;--big:#e5172f">
   <div class="p">
     <h1 class="big">Lakshay Jain</h1>
     <div class="foot"><p>Full-stack AI engineer<br>and one rubber duck.</p><p class="hint">Poke the duck. Then scroll.</p></div>
   </div>
 </section>
 
-<section data-h="3" style="--bg:#e5172f;--ink:#fff;--big:#ff9fcd">
+<section id="what" data-h="1.7" style="--bg:#e5172f;--ink:#fff;--big:#ff9fcd">
   <div class="p">
     <h2 class="big">Tell the duck. I’ll build it.</h2>
     <div class="say a"><p>Stuck programmers explain the bug to a rubber duck.</p></div>
@@ -37,42 +39,42 @@
   </div>
 </section>
 
-<section id="work" class="job" data-h="1.9" style="--bg:#00786f;--ink:#fff;--big:#8ff0cd">
+<section id="work" class="job" data-h="1.1" style="--bg:#00786f;--ink:#fff;--big:#8ff0cd">
   <div class="p"><div class="txt">
     <h2>Escanor Labs LLP</h2>
     <p class="role">Founder &amp; Engineer</p><p class="when">Sep 2026 – Present, Delhi</p>
     <ul><li>Built the product solo: Electron desktop app, Flutter Android app, FastAPI + MongoDB backend on AWS.</li><li>Wrote MCP servers that give AI agents access to 250+ services, with an approval step before any risky write.</li></ul>
   </div></div>
 </section>
-<section class="job" data-h="1.9" style="--bg:#3c1c96;--ink:#fff;--big:#b69cff">
+<section id="neuronerp" class="job" data-h="1.1" style="--bg:#3c1c96;--ink:#fff;--big:#b69cff">
   <div class="p"><div class="txt">
     <h2>NeuronERP</h2>
     <p class="role">Software Engineering Intern</p><p class="when">Feb 2026 – Jun 2026, remote (USA)</p>
     <ul><li>Built a RAG system and MCP server over about 500K tokens of Oracle ERP docs, so AI agents answer with sources.</li><li>While everyone sleeps, a nightly job re-scrapes the docs and re-indexes only what changed.</li></ul>
   </div></div>
 </section>
-<section class="job" data-h="1.9" style="--bg:#a5dcff;--ink:#0b2a5e;--big:#ff6a13">
+<section id="alazia" class="job" data-h="1.1" style="--bg:#a5dcff;--ink:#0b2a5e;--big:#ff6a13">
   <div class="p"><div class="txt">
     <h2>Alazia Labs</h2>
     <p class="role">Forward Deployed Engineer</p><p class="when">Jun 2025 – Aug 2026, remote</p>
     <ul><li>Built the portals for Kryos.ai, a metering platform for gas, water and electricity.</li><li>Built a pipeline that turns a walkthrough video of a room into a dimensioned floorplan, ready for AutoCAD.</li></ul>
   </div></div>
 </section>
-<section class="job" data-h="1.9" style="--bg:#0c5a33;--ink:#fff;--big:#8be35a">
+<section id="clickites" class="job" data-h="1.1" style="--bg:#0c5a33;--ink:#fff;--big:#8be35a">
   <div class="p"><div class="txt">
     <h2>Clickites</h2>
     <p class="role">Backend Developer Intern</p><p class="when">Nov 2025 – Jan 2026, remote</p>
     <ul><li>Built the backend for SIAARA, an AI sales voice agent that makes and takes phone calls.</li><li>Cut its response time by streaming speech-to-text, the LLM and text-to-speech over WebSockets.</li></ul>
   </div></div>
 </section>
-<section class="job" data-h="1.9" style="--bg:#cf1f74;--ink:#fff;--big:#ffc2de">
+<section id="spectriv" class="job" data-h="1.1" style="--bg:#cf1f74;--ink:#fff;--big:#ffc2de">
   <div class="p"><div class="txt">
     <h2>Spectriv</h2>
     <p class="role">Full Stack Developer Intern</p><p class="when">Dec 2025 – Jan 2026, remote</p>
     <ul><li>Made long links short: a URL shortener that grew to 15,000+ users.</li><li>Made audio and PDFs into résumés, and Stripe subscriptions into billing.</li></ul>
   </div></div>
 </section>
-<section class="job" data-h="1.9" style="--bg:#ffc4a0;--ink:#2a1712;--big:#2a1712">
+<section id="harkeswanen" class="job" data-h="1.1" style="--bg:#ffc4a0;--ink:#2a1712;--big:#2a1712">
   <div class="p"><div class="txt">
     <h2>Harkeswanen</h2>
     <p class="role">Full Stack Developer Intern</p><p class="when">Aug 2025 – Oct 2025, remote</p>
@@ -80,9 +82,9 @@
   </div></div>
 </section>
 
-<section id="stack" data-h="3" style="--bg:#92e6cb;--ink:#063f35;--big:#0a7a66">
+<section id="stack" data-h="1.6" style="--bg:#92e6cb;--ink:#063f35;--big:#0a7a66">
   <div class="p">
-    <h2 class="big">Yes, full stack</h2>
+    <h2 class="big">Full stack</h2>
     <dl class="layers">
       <div><dt>AI</dt><dd>LLMs, RAG, MCP, agents, voice, PyTorch</dd></div>
       <div><dt>Front end</dt><dd>React, Next.js, Three.js, TypeScript</dd></div>
@@ -93,20 +95,20 @@
   </div>
 </section>
 
-<section id="projects" data-h="2.2" style="--bg:#27a9ee;--ink:#04264f;--big:#fff">
+<section id="projects" data-h="2.1" style="--bg:#27a9ee;--ink:#04264f;--big:#fff">
   <div class="p">
     <h2 class="big">Bath toys</h2>
     <ul class="toys">
-      <li><a href="https://echosoul-frontend.vercel.app">EchoSoul</a><span>An AI companion that remembers past chats.</span></li>
-      <li><a href="https://chess-bleh.vercel.app">Chess engine</a><span>Rust, from scratch. <a href="https://github.com/Lakshay-bleh/chess">Code</a></span></li>
-      <li><a href="https://github.com/Lakshay-bleh/vision-transformer">Vision Transformer</a><span>Sees in patches. Written by hand in PyTorch.</span></li>
-      <li><a href="https://github.com/Lakshay-bleh/flashcards-ai">FlashDecks</a><span>Turns notes into flashcards.</span></li>
-      <li><a href="https://github.com/Lakshay-bleh/phoenix-chat-app">Realtime chat</a><span>Elixir on Phoenix channels.</span></li>
+      <li><a class="n" href="https://echosoul-frontend.vercel.app">EchoSoul</a><p>An AI companion that remembers past conversations. <a href="https://echosoul-frontend.vercel.app">Open it</a></p></li>
+      <li><a class="n" href="https://chess-bleh.vercel.app">Chess engine</a><p>Written from scratch in Rust. <a href="https://chess-bleh.vercel.app">Play it</a> or <a href="https://github.com/Lakshay-bleh/chess">read the code</a></p></li>
+      <li><a class="n" href="https://github.com/Lakshay-bleh/vision-transformer">Vision Transformer</a><p>Sees pictures in patches. Built by hand in PyTorch. <a href="https://github.com/Lakshay-bleh/vision-transformer">Read the code</a></p></li>
+      <li><a class="n" href="https://github.com/Lakshay-bleh/flashcards-ai">FlashDecks</a><p>Turns your notes into flashcards. <a href="https://github.com/Lakshay-bleh/flashcards-ai">Read the code</a></p></li>
+      <li><a class="n" href="https://github.com/Lakshay-bleh/phoenix-chat-app">Realtime chat</a><p>Elixir, on Phoenix channels. <a href="https://github.com/Lakshay-bleh/phoenix-chat-app">Read the code</a></p></li>
     </ul>
   </div>
 </section>
 
-<section id="toy" data-h="2" style="--bg:#c8b2ff;--ink:#2d0f78;--big:#5b2bd6">
+<section id="toy" data-h="1.15" style="--bg:#c8b2ff;--ink:#2d0f78;--big:#5b2bd6">
   <div class="p">
     <h2 class="big">Your turn</h2>
     <div class="play"><p>Dress it. Throw it.</p>
@@ -115,7 +117,7 @@
   </div>
 </section>
 
-<section id="contact" data-h="1.4" style="--bg:#ff9fcd;--ink:#8f0a1d;--big:#e5172f">
+<section id="contact" data-h=".35" style="--bg:#ff9fcd;--ink:#8f0a1d;--big:#e5172f">
   <div class="p">
     <h2 class="big">Your hat here</h2>
     <div class="bye"><p>The duck has room for one more.</p>
