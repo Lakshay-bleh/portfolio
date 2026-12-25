@@ -224,7 +224,7 @@ function frame(t,shot){
     el.style.transform=`translate(${right?X0:X0-el.offsetWidth}px,${Math.max(Y0-el.offsetHeight/2,k?0:tall?0:nav+4+(innerHeight-nav)*.29+6)}px)`;el.style.textAlign=right?'left':'right';if(tall)el.style.width=w-X0-mx+'px'})
   if(i===1)says.forEach((el,k)=>el.classList.toggle('now',k?u>.5:u<.42))
   // letters
-  words.forEach(o=>{const inc=o.sec===i+1&&fl>0,vis=(o.sec===i||inc)&&!(inc&&o.a);o.g.visible=vis;if(!vis)return
+  words.forEach(o=>{const inc=o.sec===i+1&&fl>0,vis=(o.sec===i||inc)&&!(inc&&o.a);o.g.visible=vis;if(!vis||window.__bare){o.g.visible=false;return}
     o.side.value=inc?-1:(fl>0?1:0);const n=o.L.length,A=o.a?seg(u,o.a,o.a+.16):1,Z=o.b?seg(u,o.b,o.b+.14):0
     if((o.a&&(A<=0||o.sec!==i))||Z>=1){o.g.visible=false;return}
     o.L.forEach((l,k)=>{const d=k/n*.5,a=clamp((A-d)/.5),z=clamp((Z-d)/.5),fall=(1-bounce(a))*11-z*z*14,fr=o.stand?0:1
@@ -238,9 +238,9 @@ function frame(t,shot){
   if(i>=1&&i<=6&&fl>.55){putHat(hats[i-1],1,6+(1-seg(fl,.55,1))*5,1.2)}
   if(i===10||(i===9&&fl>0)){const inT=i===10;hats.forEach((o,k)=>{
       const drp=inT?1-bounce(clamp((now-wornAt)/650)):0
-      if(inT&&(worn===k||worn===6)){let st=0;if(worn===6){const hgt=[0,1.0,2.3,3.3,3.55,5.1];st=[0,.92,3.25,2.1,4.2,5.4][k];const order=[0,1,5,2,3,4];st=[0,.95,1.55,2.1,2.9,4.55][order.indexOf(k)];if(k===1)o.q.children[0].rotation.y=.4}
-        putHat(o,1,drp*6+fl*fl*9,(worn===6?Math.sin(sec*1.4+k)*.05:0)+fl*3,worn===6?st*.8:0,worn===6?.8:1)}
-      else{const hx=tall?(k%3-1)*.64:[-.8,-.53,-.31,.31,.53,.8][k],show=inT?1:1,z=tall?(k<3?1.8:-1.6):1.3;o.position.set(hx*W/2,(tall?(k<3?2.0:2.15):.18)+(tall&&k>=3?.1:0)+Math.abs(Math.sin(sec*2+k))*.05-(k===3?-.3:.1),z);o.rotation.set(.12,Math.sin(sec*.6+k)*.3,0);o.scale.setScalar((tall?.34:.52)*show);o.visible=(inT||lv>.45)&&h>480;o.at=-1}})}
+      if(inT&&(worn===k||worn===6)){const st=worn===6?[0,3.95,.85,-.1,2.45,1.6][k]:0
+        putHat(o,1,drp*6+fl*fl*9,(worn===6?Math.sin(sec*1.4+k)*.05:0)+fl*3,worn===6?st*(k===3?1:.62):0,worn===6?(k===3?.96:.66):1)}
+      else{const hx=tall?(k%3-1)*.64:[-.8,-.53,-.31,.31,.53,.8][k],show=inT?1:1,z=tall?(k<3?1.8:-1.6):1.3;o.position.set(hx*W/2,(tall?(k<3?2.0:2.15):.18)+(tall&&k>=3?.1:0)+Math.abs(Math.sin(sec*2+k))*.05-(k===3?-.3:.1)-fl*fl*9,z);o.rotation.set(.12,Math.sin(sec*.6+k)*.3,0);o.scale.setScalar((tall?.34:.52)*show);o.visible=(inT||lv>.45)&&h>480;o.at=-1}})}
   if(hats[1].visible)hats[1].q.pom.position.x=1.82+Math.sin(sec*2.2)*.06-B.vr*.02
   hats[4].q.crown.scale.y=i===6?lerp(1,.16,ease(seg(u,.4,.52))-ease(seg(u,.86,.96)))+Math.max(0,B.sq-1)*.6:1
   // props
@@ -261,7 +261,7 @@ function frame(t,shot){
     o.k??=0;o.k+=((k===pick?1:0)-o.k)*.09;const e=ease(clamp(o.k))
     o.v=(o.v||0)+(-(o.ky||0)*40-(o.v||0)*3)*.016;o.ky=(o.ky||0)+o.v*.016
     const x=lerp((tall?(k-2)*.4:-.06+k*.23)*W/2,(tall?.4:.66)*W/2,e),z=lerp(tall?-4.5:-11,tall?.6:.2,e),r=lerp(tall?.3:.66,tall?.64:1.28,e),y=[.95,-.35,.95,.75,.45][k]
-    o.scale.setScalar(r);o.position.set(x,wy+y*r+Math.sin(sec*1.5+k*2)*.1*r+o.ky+Math.sin(e*Math.PI)*1.2,z);o.rotation.set(Math.sin(sec*1.1+k)*.08,Math.sin(sec*.5+k*1.4)*.4-(tall?.1:.2)*e,Math.sin(sec*1.3+k)*.1+o.ky*.3)
+    o.scale.setScalar(r);o.position.set(x,wy+y*r+Math.sin(sec*1.5+k*2)*.1*r+o.ky+Math.sin(e*Math.PI)*1.2-(i===9?fl*fl*14:0),z);o.rotation.set(Math.sin(sec*1.1+k)*.08,Math.sin(sec*.5+k*1.4)*.4-(tall?.1:.2)*e,Math.sin(sec*1.3+k)*.1+o.ky*.3)
     if(k===2)o.o.t.forEach((q,j)=>{const g=1+.22*(.5+.5*Math.sin(sec*1.2));q.position.copy(q.home).multiplyScalar(g);q.rotation.z=.12*Math.sin(sec+j)*(g-1)*4})
     rings[k].position.set(x,wy+.02,z);rings[k].scale.setScalar(4.2*r)})
   
