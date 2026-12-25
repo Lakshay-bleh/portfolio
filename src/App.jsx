@@ -35,6 +35,20 @@ const Anchor = ({ href, children, ...rest }) => (
   <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})} {...rest}>{children}</a>
 );
 
+// A punched call ticket. The one being read is "connected": its cord is plugged in on the board.
+function Ticket({ jack, title, sub, meta, points, links = [] }) {
+  return (
+    <li className="ticket reveal" data-jack={jack}>
+      <p className="stub"><b>Line {String(jack + 1).padStart(2, '0')}</b><span className="stamp">Connected</span></p>
+      <h3>{title}</h3>
+      <p className="jobrole">{sub}</p>
+      {points.length > 1 ? <ul>{points.map((t) => <li key={t}>{t}</li>)}</ul> : <p className="body">{points[0]}</p>}
+      <p className="meta">{meta.join(' · ')}</p>
+      {links.length > 0 && <p className="row">{links.map(([label, href]) => <Anchor key={href} href={href} className="btn">{label} ↗</Anchor>)}</p>}
+    </li>
+  );
+}
+
 function Panel({ index, onClose }) {
   const ref = useRef();
   const item = index === null ? null : jacks[index];
@@ -62,6 +76,7 @@ export default function App() {
   const [sound, setSoundOn] = useState(false);
   const [panel, setPanel] = useState(null);
   const tags = useRef([]);
+  const dock = useRef(null);
 
   const open = (i) => { stage.jack = i; setPanel(i); play('bell'); };
   const toggleSound = () => { setSound(!sound); setSoundOn(!sound); if (!sound) setTimeout(() => play('bell'), 50); };
@@ -88,11 +103,29 @@ export default function App() {
       });
       const first = document.querySelector('[data-layer="0"]').getBoundingClientRect();
       const atContact = contact.top < h * 0.7;
+      const narrow = innerWidth < 900, work = rect('work');
+      const inWork = work.top < h * 0.6 && work.bottom > h * 0.55;
+      if (inWork) {
+        const line = h * (narrow ? 0.72 : 0.55);
+        let hit = null;
+        document.querySelectorAll('[data-jack]').forEach((el) => { if (el.getBoundingClientRect().top < line) hit = el; });
+        if (hit && !hit.classList.contains('live')) {
+          document.querySelector('[data-jack].live')?.classList.remove('live');
+          hit.classList.add('live');
+          stage.jack = +hit.dataset.jack;
+          play('plug', 0.4);
+        }
+      }
+      stage.work = inWork ? 1 : 0;
+      stage.dock = dock.current;
+      document.body.classList.toggle('working', inWork);
+      document.body.classList.toggle('lines', rect('projects').top < h * 0.5 && rect('projects').bottom > h * 0.5);
       stage.active = atContact ? -1 : active;
       stage.contact = atContact ? 1 : 0;
-      stage.explode = atContact ? 0 : Math.min(1, Math.max(0, (h - first.top) / (h * 0.6)));
-      // the paper sections cover the canvas, so stop drawing behind them
-      setRunning(paper.top > 0 || paper.bottom < h);
+      stage.explode = atContact || inWork ? 0 : Math.min(1, Math.max(0, (h - first.top) / (h * 0.6)));
+      // the skills directory covers the canvas, so stop drawing behind it
+      const cover = rect('skills');
+      setRunning(cover.top > 0 || cover.bottom < h);
       document.body.classList.toggle('on-paper', paper.top < 70 && paper.bottom > 70);
       document.body.classList.toggle('scrolled', about.top < h * 0.9);
     };
@@ -100,7 +133,7 @@ export default function App() {
     addEventListener('scroll', onScroll, { passive: true });
 
     let drag = null;
-    const down = (e) => { if (!e.target.closest('a,button,dialog,.card')) drag = { x: e.clientX, from: stage.drag }; };
+    const down = (e) => { if (!e.target.closest('a,button,dialog,.card,.ticket')) drag = { x: e.clientX, from: stage.drag }; };
     const move = (e) => { if (drag) stage.drag = Math.max(-1.6, Math.min(1.6, drag.from + (e.clientX - drag.x) * 0.006)); };
     const up = () => { drag = null; };
     addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
@@ -180,40 +213,27 @@ export default function App() {
         </div>
 
         <div id="paper">
-          <dl className="stats wrap">{stats.map(([n, label]) => <div key={label} className="reveal"><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
-          <section id="experience" className="section wrap">
-            <p className="kicker">Call log</p>
-            <h2>Where I have <em>worked.</em></h2>
-            <ol className="log">
-              {experience.map((j) => (
-                <li key={j.company} className="job reveal">
-                  <p className="when">{j.dates}<span>{j.place}</span></p>
-                  <div>
-                    <h3>{j.company}</h3>
-                    <p className="jobrole">{j.role}</p>
-                    <ul>{j.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section id="projects" className="section board">
-            <div className="wrap">
-              <p className="kicker">Open lines</p>
-              <h2>Things I <em>built.</em></h2>
-              <ul className="grid">
-                {projects.map((p, i) => (
-                  <li key={p.name} className="project reveal">
-                    <p className="kicker"><b /> {p.kind}</p>
-                    <h3>{p.name}</h3>
-                    <p>{p.text}</p>
-                    <ul className="chips">{p.stack.map((t) => <li key={t}>{t}</li>)}</ul>
-                    <p className="row">{p.links.map(([label, href]) => <Anchor key={href} href={href}>{label} ↗</Anchor>)}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
+          <div className="stats-band"><dl className="stats wrap">{stats.map(([n, label]) => <div key={label} className="reveal"><dt>{label}</dt><dd>{n}</dd></div>)}</dl></div>
+          <div id="work">
+            <section id="experience" className="section wrap">
+              <div className="col">
+                <p className="kicker">Call log</p>
+                <h2>Where I have <em>worked.</em></h2>
+                <ol>
+                  {experience.map((j, i) => <Ticket key={j.company} jack={5 + i} title={j.company} sub={j.role} meta={[j.dates, j.place]} points={j.points} />)}
+                </ol>
+              </div>
+            </section>
+            <section id="projects" className="section wrap">
+              <div className="col">
+                <p className="kicker">Open lines</p>
+                <h2>Things I <em>built.</em></h2>
+                <ul>
+                  {projects.map((p, i) => <Ticket key={p.name} jack={i} title={p.name} sub={p.kind} meta={p.stack} points={[p.text]} links={p.links} />)}
+                </ul>
+              </div>
+            </section>
+          </div>
           <section id="skills" className="section wrap">
             <p className="kicker">Directory</p>
             <h2>What I <em>work with.</em></h2>
@@ -225,7 +245,7 @@ export default function App() {
         </div>
 
         <section id="contact" className="contact wrap">
-          {!three && poster}
+          <div className="dock" ref={dock}>{!three && poster}</div>
           <div className="copy">
             <p className="kicker">The line is open</p>
             <h2>Put me <em>through.</em></h2>

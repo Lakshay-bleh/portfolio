@@ -100,6 +100,23 @@ function Cord({ from, jack, color, sag }) {
   );
 }
 
+// A bright ring on the line that has just been connected.
+function Glow({ jack }) {
+  const ref = useRef();
+  useFrame((s) => {
+    ref.current.visible = stage.work > 0 && stage.explode < 0.04;
+    const t = s.clock.elapsedTime;
+    ref.current.position.copy(jackAt(jack)).y += 0.09;
+    ref.current.scale.setScalar(1 + Math.sin(t * 5) * 0.07);
+  });
+  return (
+    <mesh ref={ref}>
+      <torusGeometry args={[0.19, 0.022, 8, 40]} />
+      <meshBasicMaterial color="#ffb347" toneMapped={false} />
+    </mesh>
+  );
+}
+
 function Dust({ count }) {
   const ref = useRef();
   const positions = useMemo(() => Float32Array.from({ length: count * 3 }, (_, i) => (Math.random() - 0.5) * [12, 7, 6][i % 3]), [count]);
@@ -136,7 +153,7 @@ function Exchange({ onProgress, onReady, onJack, labels: tags }) {
   const parts = useMemo(() => assets && prepare(assets), [assets]);
   const rig = useRef(), body = useRef();
   const [jack, setJack] = useState(0);
-  const anim = useRef({ explode: 0, contact: 0, spin: 0, keys: [0, 0, 0, 0] });
+  const anim = useRef({ explode: 0, contact: 0, work: 0, spin: 0, keys: [0, 0, 0, 0] });
   const { gl, scene, camera, size } = useThree();
 
   useEffect(() => {
@@ -159,15 +176,34 @@ function Exchange({ onProgress, onReady, onJack, labels: tags }) {
     const width = height * size.width / size.height;
 
     // where the cabinet sits and how big it is
-    const scale = narrow
+    let scale = narrow
       ? Math.min(0.8, width / THREE.MathUtils.lerp(4.2, 7.6, e))
       : Math.min(1.08, (width * 0.55) / THREE.MathUtils.lerp(4.0, 7.8, e));
-    const x = narrow ? -0.25 * e * scale : width * THREE.MathUtils.lerp(0.22, 0, a.contact) - 0.45 * e * scale;
-    const y = narrow ? height * THREE.MathUtils.lerp(0.19, 0.17, a.contact) : height * 0.14 * a.contact;
+    let x = narrow ? -0.25 * e * scale : width * 0.22 - 0.45 * e * scale;
+    let y = narrow ? height * 0.19 : 0;
+    // beside (or, on a phone, above) the job and project tickets
+    a.work = ease(a.work, stage.work, 4, dt);
+    const w = a.work;
+    const workScale = narrow ? Math.min(width / 4.4, (height * 0.34) / 3.9) : Math.min(1.05, (width * 0.4) / 3.9);
+    scale = THREE.MathUtils.lerp(scale, workScale, w);
+    x = THREE.MathUtils.lerp(x, narrow ? 0 : width * 0.245, w);
+    y = THREE.MathUtils.lerp(y, narrow ? height * (0.5 - 0.235) : 0, w);
+    // at Contact it sits in a box the page reserves for it, so it can never cover the words
+    const box = stage.dock?.getBoundingClientRect();
+    if (a.contact > 0.01 && box) {
+      const k = a.contact, unit = height / size.height;
+      scale = THREE.MathUtils.lerp(scale, Math.min(box.width / 4.0, box.height / 4.0) * unit, k);
+      x = THREE.MathUtils.lerp(x, (box.left + box.width / 2 - size.width / 2) * unit, k);
+      y = THREE.MathUtils.lerp(y, (size.height / 2 - box.top - box.height / 2) * unit, k);
+    }
     rig.current.position.set(x, y, 0);
-    rig.current.scale.setScalar(scale * THREE.MathUtils.lerp(1, narrow ? 0.85 : 0.8, a.contact));
-    const yaw = THREE.MathUtils.lerp(-0.34, 0.98, e) + Math.sin(t * 0.3) * 0.05 + s.pointer.x * 0.12 + stage.drag;
-    rig.current.rotation.set(0.08 + e * 0.12 - s.pointer.y * 0.05, yaw, 0);
+    rig.current.scale.setScalar(scale);
+    // while working through the tickets the board leans towards the line being connected
+    const lean = jackAt(stage.jack);
+    a.lx = ease(a.lx ?? 0, lean.x * w, 3, dt);
+    a.ly = ease(a.ly ?? 0, (lean.y - 0.3) * w, 3, dt);
+    const yaw = THREE.MathUtils.lerp(-0.34, 0.98, e) + Math.sin(t * 0.3) * 0.05 + s.pointer.x * 0.12 + stage.drag - w * 0.05 + a.lx * 0.22;
+    rig.current.rotation.set(0.08 + e * 0.12 - s.pointer.y * 0.05 - a.ly * 0.2, yaw, 0);
 
     parts.layers.forEach((layer, i) => {
       const [sx, sy, sz] = SPREAD[i];
@@ -196,7 +232,7 @@ function Exchange({ onProgress, onReady, onJack, labels: tags }) {
 
   const hit = (e) => {
     const target = e.nativeEvent.target;
-    if (target.closest?.('a,button,article,.card,[role=dialog]')) return;
+    if (target.closest?.('a,button,.card,.ticket,dialog')) return;
     e.stopPropagation();
     const n = e.object.name, pan = THREE.MathUtils.clamp(e.pointer.x, -1, 1);
     const lamp = n.startsWith('lamp_') ? +n.slice(5) : nearestJack(e);
@@ -221,6 +257,7 @@ function Exchange({ onProgress, onReady, onJack, labels: tags }) {
           {parts && <primitive object={parts.model} />}
           {parts && (
             <>
+              <Glow jack={jack} />
               <Cord from={[-0.3, -0.79, 0.64]} jack={jack} color="#c8401a" sag={0.25} />
               <Cord from={[0, -0.79, 0.64]} jack={(jack + 6) % 12} color="#d8ccae" sag={0.2} />
               <Cord from={[0.3, -0.79, 0.64]} jack={jack === 11 ? 10 : 11} color="#17120e" sag={0.1} />
