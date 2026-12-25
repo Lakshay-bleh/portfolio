@@ -1,17 +1,5 @@
-# Lakshay Jain — portfolio
+# Portfolio: one duck, six hats
 
-Live at https://lakshay-jain.vercel.app
-
-The centrepiece is "The Exchange", an original telephone switchboard modelled in Blender. Scrolling pulls it apart
-into four layers (interface, APIs, AI agents, infrastructure) and it closes again at Contact. Each jack is a
-project or a job; the dial and keys work. Sound is synthesised in the browser and is off until switched on.
-
-React, Vite, three.js (react-three-fiber), Lenis. Draco geometry, KTX2 textures.
-
-```sh
-npm install && npm run dev
-npm run build
-tools/build-assets.sh   # rebuild model, textures and fallback still (Blender + KTX-Software)
-```
-
-Text lives in `src/content.js`. Without WebGL2, or with reduced motion or data saver on, a rendered still is shown instead.
+Vite + Three.js. `npm run dev`; `tools/preview.sh` builds and copies to the folder served on 127.0.0.1:4181.
+`tools/check.py PORT` is the cut-off check, `tools/stills.py PORT` renders the pictures for the plain version, `tools/fonts.py` subsets the fonts.
+Fonts: Bagel Fat One and Gabarito (both OFL).

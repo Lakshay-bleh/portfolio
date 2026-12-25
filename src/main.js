@@ -56,7 +56,7 @@ function word(sec,lines,o){ // o: a,b = when it arrives / leaves inside the sect
 const setCam=deg=>{const p=deg*rad;cam.position.set(0,AIM.y+Math.sin(p)*DIST,Math.cos(p)*DIST);cam.lookAt(AIM);cam.updateMatrixWorld()}
 const hit=(px,py,z)=>{v2.set(px/w*2-1,1-py/h*2);ray.setFromCamera(v2,cam);const r=ray.ray;return r.origin.clone().addScaledVector(r.direction,(z-r.origin.z)/r.direction.z)}
 const lay=()=>words.forEach(q=>{const o=q.box(tall),z=o.z??-2.6,H=innerHeight,top=nav+4,sh=H-top;setCam(o.cam??9)
-  const a=hit(mx,top+o.y0*sh,z),b=hit(w-mx,top+o.y0*sh,z),c=hit(mx,top+o.y1*sh,z),L0=Math.max(a.x,c.x)+.12,R0=-L0,T0=a.y-.12,B0=q.stand?0:c.y,n=o.row?1:q.lines.length,gap=.07,hh=(T0-B0)/(n+gap*(n-1))
+  const a=hit(mx,top+o.y0*sh,z),b=hit(w-mx,top+o.y0*sh,z),c=hit(mx,top+o.y1*sh,z),L0=Math.max(a.x,c.x)+.12,R0=-L0,T0=a.y-.22,B0=q.stand?0:c.y,n=o.row?1:q.lines.length,gap=.07,hh=(T0-B0)/(n+gap*(n-1))
   q.lines.forEach((t,li)=>{const f=o.w?.[li]??1,al=o.al?.[li]??0,y=o.row?B0:T0-hh-li*hh*(1+gap),wd=(R0-L0)*f,tw=[...t].reduce((a,c)=>a+(c===' '?.32:GL[c].w),0),sx=Math.min(wd/tw,hh*(tall?1.1:1.42)),full=sx*tw;let cx=al<0?L0:al>0?R0-full:-full/2
   ;[...t].forEach((c,i)=>{const gw=(c===' '?.32:GL[c].w)*sx,l=q.L.find(l=>l.li===li&&l.i===i);if(l){l.hx=cx+gw/2;l.hy=y;l.hz=z;l.sx=sx;l.sy=hh}cx+=gw})})})
 word(0,['LAKSHAY','JAIN'],{stand:1,box:t=>t?{y0:0,y1:.5,cam:9}:{y0:.01,y1:.8,w:[1,.56],al:[-1,-1]}})

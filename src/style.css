@@ -18,12 +18,13 @@ header nav{display:flex;gap:clamp(14px,2vw,34px);align-items:center}
 section{background:var(--bg);color:var(--ink);padding:88px var(--m) 72px;position:relative;overflow:hidden}
 .big{color:var(--big);font-size:clamp(56px,13vw,220px);text-transform:uppercase;margin-bottom:.25em}
 .job h2{font-size:clamp(38px,5vw,84px);color:var(--big)}
+html:not(.live) .p{position:relative;z-index:1}
 .p>div{max-width:36em}.job li,.say,.bye p,.layers div{margin-top:.7em}.role{font-weight:800;font-size:1.25em;margin-top:.5em}
 dt{font-weight:800;font-size:1.3em}.toys li{margin:1em 0}.toys li>a{font-weight:800;font-size:1.4em;display:block}
 .mail{font:400 clamp(26px,3.6vw,60px)/1.1 Bagel,Gabarito}.links a{margin-right:1em;font-weight:700;display:inline-block;padding:8px 0}
 html:not(.live) :is(.play,#snd,.hint){display:none}html:not(.live) #toy{display:none}
-.pic{position:absolute;right:var(--m);bottom:0;height:min(88%,520px);width:auto;pointer-events:none}
-@media(max-width:800px){.pic{position:static;height:auto;width:min(78%,340px);display:block;margin:24px auto -40px}}
+.pic{position:absolute;right:var(--m);bottom:0;height:min(88%,520px);width:auto;max-width:42%;object-fit:contain;object-position:right bottom;pointer-events:none}
+@media(max-width:800px){.pic{position:static;height:auto;max-width:none;width:min(78%,340px);display:block;margin:24px auto -40px}}
 /* live version */
 .live body{background:#ff9fcd;font-size:clamp(18px,min(1.48vw,2.9vh),27px);line-height:1.32}
 .live #gl{display:block;position:fixed;inset:0;width:100%;height:100lvh;touch-action:pan-y}
