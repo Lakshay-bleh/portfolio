@@ -11,7 +11,7 @@ export function makeDuck(rich){
     .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nfloat nk=neck(position);objectNormal=normalize(mix(objectNormal,uR*objectNormal,nk));')
     .replace('#include <begin_vertex>','#include <begin_vertex>\nfloat nq=neck(position);transformed=mix(transformed,uR*(transformed-uP)+uP,nq);')};return m}
   const g=new T.Group(),geo=mesh(duck,[-1.95,-.15,-2.7],[1.95,4.3,2],rich?.085:.11)
-  const skin=bend(M({color:YEL})),body=new T.Mesh(geo,skin);body.castShadow=body.receiveShadow=true
+  const skin=bend(M({color:YEL,emissive:'#ff9d00',emissiveIntensity:.1})),body=new T.Mesh(geo,skin);body.castShadow=body.receiveShadow=true
   body.customDepthMaterial=bend(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}))
   g.add(body)
   // head: rigid parts ride the same rotation as the bent skin
@@ -32,7 +32,7 @@ export function makeDuck(rich){
     do{const i=cut.length,[col,a,b]=LAYERS[i];cut.push((()=>{
       const top=i===4,bot=i===0,f=(x,y,z)=>{let d=duck(x,y,z);if(!top)d=smax(d,y-b+.008,.05);if(!bot)d=smax(d,a+.008-y,.05);return d}
       const c=rich?.06:.085,G=mesh(f,[-1.95,Math.max(-.15,a-.12),-2.7],[1.95,Math.min(4.3,b+.12),2],c,(x,y,z,ny)=>[duck(x,y,z),Math.abs(ny)>.75&&((!top&&y>b-.06)||(!bot&&y<a+.06))?1:0])
-      const m=M({color:'#fff'}),uc={value:new T.Color(col)},uy={value:new T.Color(YEL)}
+      const m=M({color:'#fff',emissive:'#ff9d00',emissiveIntensity:.05}),uc={value:new T.Color(col)},uy={value:new T.Color(YEL)}
       m.onBeforeCompile=s=>{s.uniforms.uC=uc;s.uniforms.uY=uy
         s.vertexShader='attribute vec2 cap;varying vec2 vC;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC=cap;')
         s.fragmentShader='varying vec2 vC;uniform vec3 uC,uY;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>

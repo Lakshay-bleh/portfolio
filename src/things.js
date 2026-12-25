@@ -57,15 +57,14 @@ export function tophat(){
   const w=G(g);g.position.set(0,.62,-.05);g.rotation.set(-.12,0,-.1);w.crown=c;return w
 }
 const news=()=>canvas(512,512,(c,w,h)=>{c.fillStyle='#fbf7ec';c.fillRect(0,0,w,h);c.fillStyle='#2a2522';c.font='900 74px Bagel,sans-serif';c.textAlign='center';c.fillText('THE DAILY QUACK',w/2,86,w-30);c.fillRect(16,108,w-32,5);c.font='700 30px Gabarito,sans-serif';c.fillText('BLOG SHIPPED: DUCK NOT SURPRISED',w/2,146,w-40)
-  c.globalAlpha=.62;for(let k=0;k<4;k++)for(let i=0;i<24;i++){if(k===1&&i>2&&i<12)continue;c.fillRect(18+k*122,170+i*14,(i%6===5?62:108),5)}c.globalAlpha=1;c.fillStyle='#ffc60a';c.fillRect(140,212,108,122)})
+  c.globalAlpha=.55;for(let k=0;k<3;k++)for(let i=0;i<11;i++){if(k===1&&i<6)continue;c.fillRect(22+k*160,176+i*30,(i%5===4?90:146),8)}c.globalAlpha=1;c.fillStyle='#ffc60a';c.fillRect(182,172,146,170);c.fillStyle='#ff5a0f';c.fillRect(232,250,46,22)})
 let NT
 export function paperhat(boat){
   NT??=news()
   const mt=mat('#fff',.9,{map:NT,side:T.DoubleSide,flatShading:true}),pos=[],uv=[]
-  const t=(...p)=>p.forEach(q=>{pos.push(...q);uv.push(q[0]/3.4+.5,q[1]/2+.12)})
-  const A=1.68,h=1.62,z=.95,B=.58
-  ;[1,-1].forEach(s=>{t([-A,0,0],[0,0,s*z],[0,h,0]);t([0,0,s*z],[A,0,0],[0,h,0])
-    const q=z+.1;t([-A-.06,-.08,0],[0,-.08,s*q],[-A*.72,B,s*.42]);t([0,-.08,s*q],[0,B,s*(q-.12)],[-A*.72,B,s*.42]);t([0,-.08,s*q],[A+.06,-.08,0],[A*.72,B,s*.42]);t([0,-.08,s*q],[A*.72,B,s*.42],[0,B,s*(q-.12)])})
+  const B=.62,t=(...p)=>p.forEach(q=>{pos.push(...q);uv.push(q[0]/4.7+.5,q[1]<=B+.01&&q[2]*q[2]>.0001&&p[0][1]<0?q[1]/1.6+.78:q[1]/2.4+.1)})
+  const A=1.75,h=1.75,z=.98,N=10,at=(k,y,g)=>{const u=k/N*2-1;return[u*(A+g),y,(z+g)*Math.sqrt(Math.max(0,1-u*u))]}
+  ;[1,-1].forEach(s=>{const f=(a,b,c)=>t(...[a,b,c].map(p=>[p[0],p[1],p[2]*s]));for(let k=0;k<N;k++){const a=at(k,0,0),b=at(k+1,0,0);f(a,b,[0,h,0]);const c=at(k,-.06,.05),d=at(k+1,-.06,.05),e=at(k,B,.02),g=at(k+1,B,.02);f(c,d,e);f(d,g,e)}})
   const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute(pos,3));bg.setAttribute('uv',new T.Float32BufferAttribute(uv,2));bg.computeVertexNormals()
   const o=m(bg,mt),w=G(o);if(!boat){o.position.set(0,.52,0);o.rotation.set(-.12,0,.09);o.scale.set(1,1,1.12)}return w
 }
