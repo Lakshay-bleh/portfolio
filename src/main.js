@@ -92,7 +92,7 @@ const poses=()=>(tall?[
  [[0,0,.6,2,-16,8,0,.86,9],[.38,0,.6,2,14,8,0,.86,9],[.58,0,.9,0,-24,0,0,.86,9],[1,0,.9,0,-14,0,0,.86,9]],
  JOB(.12,1.9,0,-20,16,.62,10),JOB(0,2.6,0,28,-8,.5,10),JOB(-.32,1.9,0,22,50,.58,16),JOB(-.3,1.9,0,30,8,.6,10),JOB(0,2.1,0,-30,24,.6,10),JOB(.05,2.0,0,28,-24,.6,10),
  [[0,-.38,1.6,0,-34,4,0,.6,14],[.12,-.38,1.6,0,-34,4,0,.6,14],[1,-.38,1.6,0,24,4,0,.6,14]],
- JOB(-.42,1.95,-.4,50,30,.5,26),JOB(.5,-1.35,1,-30,10,.42,9),JOB(0,2.1,0,-20,-20,.6,8),[[0,.0,1.9,0,-20,-4,0,.52,8],[1,.0,1.9,0,-20,-4,0,.52,8]]
+ JOB(-.42,1.95,-.4,50,30,.5,26),JOB(.42,4.2,0,-30,10,.43,9),JOB(0,2.1,0,-20,-20,.6,8),[[0,.0,1.9,0,-20,-4,0,.52,8],[1,.0,1.9,0,-20,-4,0,.52,8]]
 ]:[
  [[0,.52,0,.7,-30,0,0,1.14,9],[1,.5,0,.7,-12,0,0,1.14,9]],
  [[0,.56,-.1,3.4,-30,4,3,1.2,9],[.38,.56,-.1,3.4,-16,4,-3,1.2,9],[.58,-.5,0,.5,32,0,0,1.22,9],[1,-.48,0,.5,22,0,0,1.22,9]],
@@ -254,7 +254,7 @@ function frame(t,shot){
     if(k==7){x=0;o.a.position.set((tall?.6:.76)*W/2,(tall?2:.1)+Math.abs(Math.sin(sec*1.6))*.12,-.4);o.b.position.set((tall?-.62:.12)*W/2,(tall?2:.1)+Math.abs(Math.sin(sec*1.9))*.1,tall?.4:1.6);o.a.rotation.set(0,-.5,Math.sin(sec*1.6)*.1);o.b.rotation.set(0,.6,Math.sin(sec*1.9)*.1);o.a.scale.setScalar(tall?.34:.8);o.b.scale.setScalar(tall?.28:.42)}
     o.position.set(x*W/2,y+ab+up,z)}
   plan.visible=(i===4&&fl<.4)||(i===3&&lv>.3);if(plan.visible){const pw=tall?W*.78:Math.min(W*.36,8);plan.scale.set(pw,tall?5:6.4,1);plan.position.set(tall?0:W/2-1.5-pw/2,(tall?1.86:.01),tall?-.6:-1);plan.material.opacity=(i===4?1-seg(fl,0,.35):seg(lv,.3,.6))*.9}
-  floor.position.y=lerp(floor.position.y,tall?[0,.6,1.9,1.65,1.85,1.9,2.1,2,.2,0,-1.35,2.1,1.9][cur]:cur===10?1.62:.004,.25)+.0005
+  floor.position.y=lerp(floor.position.y,tall?[0,.6,1.9,1.65,1.85,1.9,2.1,2,.2,0,4.2,2.1,1.9][cur]:cur===10?1.62:.004,.25)+.0005
   // bath
   const tb=i===9||(i===8&&fl>0),pick=i===9?Math.min(4,Math.floor(seg(u,.02,1)*5)):0,wy=tall?2.1:0;water.visible=bath;water.position.y=wy
   if(pick!==shown||!items[0].t){shown=pick;items.forEach((e,k)=>{e.t=1;e.classList.toggle('now',k===pick)});toys[pick].v=5}
