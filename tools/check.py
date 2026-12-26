@@ -1,15 +1,17 @@
 # Cut-off check: at every settled beat, titles, page text, duck and props must sit inside the safe area,
 # text must not collide with a title, a prop or the duck, and body text must be big enough to read.
-import sys,json
+import sys,json,os
 from playwright.sync_api import sync_playwright
 PORT=sys.argv[1];SH=sys.argv[2] if len(sys.argv)>2 else None
 SIZES=[(1513,784),(1366,650),(1440,900),(1920,1080),(390,844),(844,390)]
+if os.environ.get('SIZES'):SIZES=[tuple(map(int,z.split('x'))) for z in os.environ['SIZES'].split(',')]
+ARGS=os.environ.get('GPU_ARGS','--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist').split() # no GPU: --use-angle=swiftshader --enable-unsafe-swiftshader
 TXT='''()=>{const o=[];const vis=e=>{for(let q=e;q&&q!==document.body;q=q.parentElement){const c=getComputedStyle(q);if(c.visibility=='hidden'||c.display=='none'||+c.opacity<.5)return false}return true};
 const w=document.createTreeWalker(document.body,4);while(w.nextNode()){const n=w.currentNode;if(!n.data.trim())continue;const e=n.parentElement;if(e.closest('.big,#squeak,script,#jump')||!vis(e))continue;const r=document.createRange();r.selectNodeContents(n);for(const b of r.getClientRects())o.push([n.data.trim().slice(0,28),b.left,b.top,b.right,b.bottom,parseFloat(getComputedStyle(e).fontSize),!!e.closest('header')])}return o}'''
 def hit(a,b,p=0):return a[0]<b[2]-p and b[0]<a[2]-p and a[1]<b[3]-p and b[1]<a[3]-p
 bad=0
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome',headless=True,args=['--use-angle=vulkan','--enable-features=Vulkan','--ignore-gpu-blocklist'])
+    b=p.chromium.launch(channel='chrome',headless=True,args=ARGS)
     q=b.new_page();q.goto('https://lakshay-bleh.github.io/hindustanpencils-concept/');q.wait_for_timeout(2500);q.close()
     for W,H in SIZES:
         c=b.new_context(viewport={'width':W,'height':H},has_touch=min(W,H)<500,is_mobile=min(W,H)<500);g=c.new_page();er=[]

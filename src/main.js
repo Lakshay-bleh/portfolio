@@ -10,7 +10,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]3d/.tes
 const secs=$$('main section'),WORLD=secs.map(e=>{const c=e.style;return{bg:new T.Color(c.getPropertyValue('--bg')),ink:c.getPropertyValue('--ink'),big:c.getPropertyValue('--big')}})
 let gl;if(!still)try{gl=new T.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'})}catch(e){}
 if(gl){root.classList.add('live');Promise.race([Promise.all([document.fonts.load('40px Bagel'),document.fonts.load('700 17px Gabarito')]),new Promise(r=>setTimeout(r,1500))]).then(start)}
-else{if(still){$$('.fun').forEach(a=>a.hidden=false)}[0,2,3,4,5,6,7,8,9,11].forEach(i=>{const m=new Image();m.src=`still/${i}.webp`;m.alt='';m.className='pic';m.onerror=()=>m.remove();secs[i].append(m)})}
+else{if(still){$$('.fun').forEach(a=>a.hidden=false)}[0,2,3,4,5,6,7,8,9,10,12].forEach(i=>{const m=new Image();m.src=`still/${i}.webp`;m.alt='';m.className='pic';m.onerror=()=>m.remove();secs[i].append(m)})}
 
 function start(){
 const coarse=matchMedia('(pointer: coarse)').matches,LAST=secs.length-1
@@ -65,8 +65,9 @@ word(1,['THEN I','BUILD IT'],{a:.42,box:t=>t?{y0:0,y1:.29}:{y0:.0,y1:.56,w:[.6,.
 ;[[2,'CAPTAIN',10],[3,'NIGHT SHIFT',11],[4,'SITE VISIT',17],[5,'ON CALL',10],[6,'MAGICIAN',10],[7,'EXTRA EXTRA',10]].forEach(([s,t,c])=>word(s,[t],{flat:1,box:t=>t?{y0:0,y1:.15,z:-4,cam:s===4?16:10}:{y0:0,y1:.29,z:-5,cam:c}}))
 word(8,['FULL STACK'],{flat:1,box:t=>t?{y0:0,y1:.14,z:-5,cam:14}:{y0:0,y1:.29,z:-6,cam:18}})
 word(9,['BATH TOYS'],{flat:1,box:t=>t?{y0:0,y1:.14,z:-8,cam:26}:{y0:0,y1:.27,z:-10,cam:17}})
-word(10,['YOUR','TURN'],{box:t=>t?{y0:0,y1:.26,z:-4,cam:8}:{y0:.16,y1:.74,z:-4,w:[.34,.34],al:[-1,1],row:1}})
-word(11,['YOUR HAT','HERE'],{flat:1,box:t=>t?{y0:0,y1:.27,cam:8}:{y0:0,y1:innerHeight<480?.42:.52,w:[.64,.6],al:[-1,-1]}})
+word(10,['SHOW OFFS'],{flat:1,box:t=>t?{y0:0,y1:.13,z:-4,cam:9}:{y0:0,y1:.29,z:-5,cam:9}})
+word(11,['YOUR','TURN'],{box:t=>t?{y0:0,y1:.26,z:-4,cam:8}:{y0:.16,y1:.74,z:-4,w:[.34,.34],al:[-1,1],row:1}})
+word(12,['YOUR HAT','HERE'],{flat:1,box:t=>t?{y0:0,y1:.27,cam:8}:{y0:0,y1:innerHeight<480?.42:.52,w:[.64,.6],al:[-1,-1]}})
 
 /* actor and company */
 const D=makeDuck(!coarse),act=new T.Group();act.add(D.g);scene.add(act)
@@ -91,13 +92,13 @@ const poses=()=>(tall?[
  [[0,0,.6,2,-16,8,0,.86,9],[.38,0,.6,2,14,8,0,.86,9],[.58,0,.9,0,-24,0,0,.86,9],[1,0,.9,0,-14,0,0,.86,9]],
  JOB(.12,1.9,0,-20,16,.62,10),JOB(0,2.6,0,28,-8,.5,10),JOB(-.32,1.9,0,22,50,.58,16),JOB(-.3,1.9,0,30,8,.6,10),JOB(0,2.1,0,-30,24,.6,10),JOB(.05,2.0,0,28,-24,.6,10),
  [[0,-.38,1.6,0,-34,4,0,.6,14],[.12,-.38,1.6,0,-34,4,0,.6,14],[1,-.38,1.6,0,24,4,0,.6,14]],
- JOB(-.42,1.95,-.4,50,30,.5,26),JOB(0,2.1,0,-20,-20,.6,8),[[0,.0,1.9,0,-20,-4,0,.52,8],[1,.0,1.9,0,-20,-4,0,.52,8]]
+ JOB(-.42,1.95,-.4,50,30,.5,26),JOB(.5,-1.35,1,-30,10,.42,9),JOB(0,2.1,0,-20,-20,.6,8),[[0,.0,1.9,0,-20,-4,0,.52,8],[1,.0,1.9,0,-20,-4,0,.52,8]]
 ]:[
  [[0,.52,0,.7,-30,0,0,1.14,9],[1,.5,0,.7,-12,0,0,1.14,9]],
  [[0,.56,-.1,3.4,-30,4,3,1.2,9],[.38,.56,-.1,3.4,-16,4,-3,1.2,9],[.58,-.5,0,.5,32,0,0,1.22,9],[1,-.48,0,.5,22,0,0,1.22,9]],
  JOB(.24,0,.6,-34,6,.98,10),JOB(.46,1.55,.4,-44,-12,.8,11),JOB(.24,0,.6,-30,30,.9,17),JOB(.22,0,.6,-36,8,.96,10),JOB(.47,0,.2,-40,14,.9,10),JOB(.44,0,.4,-42,0,.98,10),
  [[0,0,.25,0,-34,4,0,.86,18],[.12,0,.25,0,-34,4,0,.86,18],[1,0,.25,0,28,4,0,.86,18]],
- JOB(.1,-.45,-.8,62,40,.95,17),JOB(0,innerHeight<480?1.5:0,0,-22,-22,innerHeight<480?.8:1.0,9),[[0,.5,0,.6,-28,-7,0,.94,9],[1,.5,0,.6,-28,-7,0,.94,9]]
+ JOB(.1,-.45,-.8,62,40,.95,17),JOB(.56,1.62,0,-34,-8,.74,9),JOB(0,innerHeight<480?1.5:0,0,-22,-22,innerHeight<480?.8:1.0,9),[[0,.5,0,.6,-28,-7,0,.94,9],[1,.5,0,.6,-28,-7,0,.94,9]]
 ]).flatMap((a,i)=>a.map(k=>[i+k[0]*Math.min(1,TFs[i]),...k.slice(1)]))
 const pose=new Array(8);function poseAt(v){let i=0;while(i<KF.length-2&&v>=KF[i+1][0])i++;const a=KF[i],b=KF[i+1],r=seg(v,a[0],b[0]),t=ease(r);for(let j=0;j<8;j++)pose[j]=lerp(a[j+1],b[j+1],t);const far=Math.abs(a[1]-b[1])*W/2+Math.abs(a[3]-b[3])*.35;const turn=Math.floor(a[0])!==Math.floor(b[0])&&b[0]%1===0;pose.hop=!turn&&far>.9?Math.sin(r*Math.PI)*Math.min(2.2,far*.35):0;pose.hopR=r}
 
@@ -142,7 +143,7 @@ const boop=(k=1)=>{B.sv-=9*k;words.forEach(q=>q.g.visible&&q.L.forEach(l=>{const
 const onDuck=(cx,cy)=>{v2.set(cx/w*2-1,1-cy/h*2);ray.setFromCamera(v2,cam);const t=ray.intersectObjects([D.body,...hats.filter(o=>o.visible&&o.at>=0)],true);return t[0]}
 const plane=(cx,cy)=>{v2.set(cx/w*2-1,1-cy/h*2);ray.setFromCamera(v2,cam);pl.constant=-act.position.z;return ray.ray.intersectPlane(pl,new T.Vector3())}
 addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.seen=now;if(B.held){const q=plane(e.clientX,e.clientY);if(q){B.held.tx=q.x;B.held.ty=q.y;if(Math.hypot(e.clientX-B.held.cx,e.clientY-B.held.cy)>8)B.held.moved=true}}},{passive:true})
-const inToy=()=>s>=9.97&&s<10+TFs[10]
+const inToy=()=>s>=10.97&&s<11+TFs[11]
 addEventListener('pointerdown',e=>{if(e.target.closest?.('a,button,input'))return;ptr.x=e.clientX;ptr.y=e.clientY;ptr.seen=now
   if(inToy()){v2.set(e.clientX/w*2-1,1-e.clientY/h*2);ray.setFromCamera(v2,cam);const k=hats.findIndex(o=>o.visible&&o.at<0&&ray.intersectObject(o,true).length);if(k>=0){wear(k);return}}
   if(s>=9&&s<9+TFs[9]){const k=toys.findIndex(o=>{v2.set(e.clientX/w*2-1,1-e.clientY/h*2);ray.setFromCamera(v2,cam);return ray.intersectObject(o,true).length});if(k>=0){toys[k].kick=1;toys[k].v=5;squeak(.5,.6+k*.15);return}}
@@ -186,7 +187,7 @@ function step(dt){
         if(Math.abs(b.p.x)>W/2-BR){b.p.x=Math.sign(b.p.x)*(W/2-BR);b.v.x*=-.6}if(b.p.z>3.2){b.p.z=3.2;b.v.z*=-.5}if(b.p.z<-2.6){b.p.z=-2.6;b.v.z*=-.5}
         let dx=b.p.x-cx,dy=b.p.y-cy,dz=b.p.z,d=Math.hypot(dx,dy,dz);if(d<R&&d>.01){const k=(R-d)/d;b.p.x+=dx*k;b.p.y+=dy*k;b.p.z+=dz*k;const vn=((b.v.x-B.vx)*dx+(b.v.y-B.vy)*dy+b.v.z*dz)/d;if(vn<0){b.v.x-=1.5*vn*dx/d;b.v.y-=1.5*vn*dy/d;b.v.z-=1.5*vn*dz/d}}
         for(let j=i+1;j<bs.length;j++){const o=bs[j];dx=o.p.x-b.p.x;dy=o.p.y-b.p.y;dz=o.p.z-b.p.z;d=dx*dx+dy*dy+dz*dz;if(d<4*BR*BR&&d>1e-4){d=Math.sqrt(d);const k=(2*BR-d)/d/2;b.p.x-=dx*k;b.p.y-=dy*k;b.p.z-=dz*k;o.p.x+=dx*k;o.p.y+=dy*k;o.p.z+=dz*k;const vn=((o.v.x-b.v.x)*dx+(o.v.y-b.v.y)*dy+(o.v.z-b.v.z)*dz)/d;if(vn<0){const m=vn*.7/d;b.v.x+=dx*m;b.v.y+=dy*m;b.v.z+=dz*m;o.v.x-=dx*m;o.v.y-=dy*m;o.v.z-=dz*m}}}}})
-    if(!toy&&bs.every(b=>b.p.y<-30||s<9||s>11.2))bs.length=0}
+    if(!toy&&bs.every(b=>b.p.y<-30||s<10||s>12.2))bs.length=0}
 }
 function frame(t,shot){
   now=t;const i=Math.min(LAST,Math.floor(s)),f=s-i,TF=TFs[i],sec=t/1000,fl=i<LAST?seg(f,TF,1):0,N=Math.min(LAST,i+1),u=i<LAST?seg(f,0,TF):f
@@ -236,7 +237,7 @@ function frame(t,shot){
   if(n0>=0&&n0<6){const land=seg(u,-.001,.16);wear1(n0,fl>0?fl*fl*11:(1-bounce(land))*6,fl>0?fl*5:(1-land)*1.2)
     const landed=u>.06&&fl===0;if(landed&&!hatSeen[n0]){hatSeen[n0]=1;B.sv-=8;squeak(.5,1+n0*.07)}if(!landed)hatSeen[n0]=0}
   if(i>=1&&i<=6&&fl>.55){putHat(hats[i-1],1,6+(1-seg(fl,.55,1))*5,1.2)}
-  if(i===10||(i===9&&fl>0)){const inT=i===10;hats.forEach((o,k)=>{
+  if(i===11||(i===10&&fl>0)){const inT=i===11;hats.forEach((o,k)=>{
       const drp=inT?1-bounce(clamp((now-wornAt)/650)):0
       if(inT&&(worn===k||worn===6)){const st=worn===6?[0,3.95,.85,-.1,2.45,1.6][k]:0
         putHat(o,1,drp*6+fl*fl*9,(worn===6?Math.sin(sec*1.4+k)*.05:0)+fl*3,worn===6?st*(k===3?1:.62):0,worn===6?(k===3?.96:.66):1)}
@@ -253,7 +254,7 @@ function frame(t,shot){
     if(k==7){x=0;o.a.position.set((tall?.6:.76)*W/2,(tall?2:.1)+Math.abs(Math.sin(sec*1.6))*.12,-.4);o.b.position.set((tall?-.62:.12)*W/2,(tall?2:.1)+Math.abs(Math.sin(sec*1.9))*.1,tall?.4:1.6);o.a.rotation.set(0,-.5,Math.sin(sec*1.6)*.1);o.b.rotation.set(0,.6,Math.sin(sec*1.9)*.1);o.a.scale.setScalar(tall?.34:.8);o.b.scale.setScalar(tall?.28:.42)}
     o.position.set(x*W/2,y+ab+up,z)}
   plan.visible=(i===4&&fl<.4)||(i===3&&lv>.3);if(plan.visible){const pw=tall?W*.78:Math.min(W*.36,8);plan.scale.set(pw,tall?5:6.4,1);plan.position.set(tall?0:W/2-1.5-pw/2,(tall?1.86:.01),tall?-.6:-1);plan.material.opacity=(i===4?1-seg(fl,0,.35):seg(lv,.3,.6))*.9}
-  floor.position.y=lerp(floor.position.y,tall?[0,.6,1.9,1.65,1.85,1.9,2.1,2,.2,0,2.1,1.9][cur]:.004,.25)+.0005
+  floor.position.y=lerp(floor.position.y,tall?[0,.6,1.9,1.65,1.85,1.9,2.1,2,.2,0,-1.35,2.1,1.9][cur]:cur===10?1.62:.004,.25)+.0005
   // bath
   const tb=i===9||(i===8&&fl>0),pick=i===9?Math.min(4,Math.floor(seg(u,.02,1)*5)):0,wy=tall?2.1:0;water.visible=bath;water.position.y=wy
   if(pick!==shown||!items[0].t){shown=pick;items.forEach((e,k)=>{e.t=1;e.classList.toggle('now',k===pick)});toys[pick].v=5}
