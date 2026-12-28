@@ -74,7 +74,7 @@ const D=makeDuck(!coarse),act=new T.Group();act.add(D.g);scene.add(act)
 const HM=[X.captain,X.nightcap,X.hardhat,X.headset,X.tophat,X.paperhat],hats=HM.map(f=>{const o=new T.Group(),q=f();o.add(q);o.q=q;o.at=-1;scene.add(o);return o})
 const P={2:X.wheel(),3:X.books(),4:X.meter(),5:X.phone(),6:X.chain(),7:X.boats()};Object.values(P).forEach(o=>{o.visible=false;scene.add(o)})
 const plan=X.plan();plan.visible=false;scene.add(plan)
-const toys=[X.heart(),X.rook(),X.patches(),X.cards(),X.cans()].map(o=>{const g=new T.Group();g.add(o);g.visible=false;g.o=o;scene.add(g);g.kick=0;return g})
+const toys=[X.grab(),X.heart(),X.rook(),X.patches(),X.cards()].map(o=>{const g=new T.Group();g.add(o);g.visible=false;g.o=o;scene.add(g);g.kick=0;return g})
 /* the empty hat, dashed like a cut-out coupon */
 const ghost=new T.Group();{const pts=[[-1.7,0],[1.7,0],[1.75,.28],[1.02,.34],[1.12,2],[-1.12,2],[-1.02,.34],[-1.75,.28],[-1.7,0]].map(p=>new T.Vector3(...p,0)),m=new T.MeshStandardMaterial({color:'#e5172f',roughness:.5});let L=0;const acc=[0];for(let i=1;i<pts.length;i++)acc.push(L+=pts[i].distanceTo(pts[i-1]))
  const at=d=>{let i=1;while(i<acc.length-1&&d>acc[i])i++;return pts[i-1].clone().lerp(pts[i],(d-acc[i-1])/(acc[i]-acc[i-1]))},n=26;for(let i=0;i<n;i++){const a=at((i+.12)/n*L),b=at((i+.68)/n*L),c=new T.Mesh(new T.CapsuleGeometry(.065,a.distanceTo(b),4,8),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize());c.castShadow=true;ghost.add(c)}}
@@ -261,9 +261,9 @@ function frame(t,shot){
   toys.forEach((o,k)=>{o.visible=tb&&(i===9||lv>.35);rings[k].visible=o.visible;if(!o.visible){o.k=k===0?1:0;return}
     o.k??=0;o.k+=((k===pick?1:0)-o.k)*.09;const e=ease(clamp(o.k))
     o.v=(o.v||0)+(-(o.ky||0)*40-(o.v||0)*3)*.016;o.ky=(o.ky||0)+o.v*.016
-    const x=lerp((tall?(k-2)*.4:-.06+k*.23)*W/2,(tall?.4:.66)*W/2,e),z=lerp(tall?-4.5:-11,tall?.6:.2,e),r=lerp(tall?.3:.66,tall?.64:1.28,e),y=[.95,-.35,.95,.75,.45][k]
+    const x=lerp((tall?(k-2)*.4:-.06+k*.23)*W/2,(tall?.4:.66)*W/2,e),z=lerp(tall?-4.5:-11,tall?.6:.2,e),r=lerp(tall?.3:.66,tall?.64:1.28,e),y=[.85,.95,-.35,.95,.75][k]
     o.scale.setScalar(r);o.position.set(x,wy+y*r+Math.sin(sec*1.5+k*2)*.1*r+o.ky+Math.sin(e*Math.PI)*1.2-(i===9?fl*fl*14:0),z);o.rotation.set(Math.sin(sec*1.1+k)*.08,Math.sin(sec*.5+k*1.4)*.4-(tall?.1:.2)*e,Math.sin(sec*1.3+k)*.1+o.ky*.3)
-    if(k===2)o.o.t.forEach((q,j)=>{const g=1+.22*(.5+.5*Math.sin(sec*1.2));q.position.copy(q.home).multiplyScalar(g);q.rotation.z=.12*Math.sin(sec+j)*(g-1)*4})
+    if(k===3)o.o.t.forEach((q,j)=>{const g=1+.22*(.5+.5*Math.sin(sec*1.2));q.position.copy(q.home).multiplyScalar(g);q.rotation.z=.12*Math.sin(sec+j)*(g-1)*4})
     rings[k].position.set(x,wy+.02,z);rings[k].scale.setScalar(4.2*r)})
   
   rings[5].visible=bath&&tb;if(rings[5].visible){rings[5].position.set(act.position.x,water.position.y+.02,act.position.z);rings[5].scale.setScalar(5.6*pose[6])}rings[6].visible=false
