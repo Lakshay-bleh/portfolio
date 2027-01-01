@@ -81,7 +81,7 @@ html:not(.live) .job h2{color:#2a1712!important}
 html:not(.live) .sites ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px 20px;margin-top:1em}html:not(.live) .sites li{margin:0}
 .live .sites{position:absolute;inset:auto var(--m) clamp(12px,3vh,32px)}
 .live .sites>p{font-weight:700;font-size:1.25em;line-height:1.18;width:min(48vw,21em);margin-bottom:.8em}.live .sites small{display:block;font-size:.82em;font-weight:600}
-.live .sites ul{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,1.2vw,22px)}
+.live .sites ul{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(10px,1.2vw,22px)}
 .live .sites li span{display:block;line-height:1.2}
 .live .sites a{transition:transform .3s cubic-bezier(.2,1.5,.4,1)}.live .sites a:hover{transform:translateY(-10px) rotate(-1.5deg)}.live .sites li:nth-child(even) a:hover{transform:translateY(-10px) rotate(1.5deg)}
 /* jump list: ticks on a wide screen, a menu on a small one */
